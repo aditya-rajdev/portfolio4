@@ -1,9 +1,11 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Heart,
   Instagram,
   Linkedin,
@@ -43,6 +45,68 @@ function App() {
   const [projectNotes, setProjectNotes] = useState('');
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [showreelPaused, setShowreelPaused] = useState(false);
+
+  const showreelSlides = useMemo(() => {
+    const featured = projects.filter((p) => p.featured);
+    const diverseHighlights = [
+      projects.find((p) => p.category === 'Brand & Commercials'),
+      projects.find((p) => p.category === 'Wedding Films'),
+      projects.find((p) => p.category === 'Fashion Reels'),
+      projects.find((p) => p.category === 'Election & Political')
+    ].filter((p): p is Project => Boolean(p));
+
+    const seen = new Set<number>();
+    return [...featured, ...diverseHighlights]
+      .filter((p) => {
+        if (seen.has(p.id)) return false;
+        seen.add(p.id);
+        return true;
+      })
+      .slice(0, 6);
+  }, []);
+
+  const currentSlide = showreelSlides[activeSlide] || projects[0];
+
+  useEffect(() => {
+    if (showreelPaused || selectedProject || contactOpen || showreelSlides.length <= 1) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % showreelSlides.length);
+    }, 7000);
+    return () => window.clearInterval(timer);
+  }, [showreelPaused, selectedProject, contactOpen, showreelSlides.length]);
+
+  const handlePrevSlide = () => {
+    setActiveSlide((prev) => (prev - 1 + showreelSlides.length) % showreelSlides.length);
+  };
+
+  const handleNextSlide = () => {
+    setActiveSlide((prev) => (prev + 1) % showreelSlides.length);
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (contactOpen) setContactOpen(false);
+        if (menuOpen) setMenuOpen(false);
+      }
+    };
+    if (contactOpen) {
+      document.body.style.overflow = 'hidden';
+    } else if (!selectedProject) {
+      document.body.style.overflow = '';
+    }
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      if (!selectedProject) {
+        document.body.style.overflow = '';
+      }
+    };
+  }, [contactOpen, menuOpen, selectedProject]);
 
   // Filtered projects (including Reels sub-categories: Client, AI, Wedding)
   const filteredProjects = useMemo(() => {
@@ -109,18 +173,10 @@ function App() {
     <div className={mode === 'dark' ? 'app darkmode' : 'app'}>
       {/* Topbar Header */}
       <header className="topbar">
-        <a className="wordmark" href="#home">
+        <a className="wordmark" href="#home" onClick={() => setMenuOpen(false)}>
           <span className="mark">◈</span>
           <b>DIVYANSHU</b>
         </a>
-
-        <button
-          className="mobile-menu"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation menu"
-        >
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
 
         <nav className={menuOpen ? 'navlinks open' : 'navlinks'}>
           <a href="#home" onClick={() => setMenuOpen(false)}>HOME</a>
@@ -159,6 +215,15 @@ function App() {
             LET'S TALK <ArrowUpRight size={12} />
           </button>
         </div>
+
+        <button
+          className="mobile-menu"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </header>
 
       <main>
@@ -264,26 +329,102 @@ function App() {
 
         {/* Featured Video Showreel Highlight Section */}
         <section className="showreel-section" id="showreel">
-          <div className="showreel-card">
+          <div
+            className="showreel-card"
+            onMouseEnter={() => setShowreelPaused(true)}
+            onMouseLeave={() => setShowreelPaused(false)}
+          >
             <div className="showreel-content">
-              <span className="eyebrow"><Sparkles size={12} /> FEATURED SHOWREEL</span>
-              <h2>Cinematic Motion & Video Editing Reel</h2>
-              <p>Experience seamless cuts, precision color grading, dynamic sound design, and generative AI video storytelling.</p>
-              <div className="showreel-actions">
-                <button className="blackpill large" onClick={() => setSelectedProject(featuredProject)}>
-                  <Play size={16} fill="currentColor" /> PLAY SHOWREEL PREVIEW
-                </button>
+              <div className="showreel-slide-copy" key={currentSlide.id}>
+                <span className="eyebrow">
+                  <Sparkles size={12} /> FEATURED SHOWREEL · {currentSlide.tag}
+                </span>
+                <h2>{currentSlide.title}</h2>
+                <p>{currentSlide.description}</p>
+                <div className="showreel-actions">
+                  <button
+                    type="button"
+                    className="blackpill large"
+                    onClick={() => setSelectedProject(currentSlide)}
+                  >
+                    <Play size={16} fill="currentColor" /> PLAY SHOWREEL PREVIEW
+                  </button>
+                </div>
+              </div>
+
+              <div className="showreel-controls" aria-label="Showreel slide controls">
+                <div className="showreel-dots" role="tablist" aria-label="Select featured video">
+                  {showreelSlides.map((slide, index) => (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={index === activeSlide}
+                      aria-label={`Slide ${index + 1}: ${slide.title}`}
+                      className={index === activeSlide ? 'showreel-dot active' : 'showreel-dot'}
+                      onClick={() => setActiveSlide(index)}
+                    />
+                  ))}
+                </div>
+                <div className="showreel-arrows">
+                  <button
+                    type="button"
+                    className="showreel-nav-btn"
+                    onClick={handlePrevSlide}
+                    aria-label="Previous showreel video"
+                  >
+                    <ChevronLeft size={16} />
+                  </button>
+                  <button
+                    type="button"
+                    className="showreel-nav-btn"
+                    onClick={handleNextSlide}
+                    aria-label="Next showreel video"
+                  >
+                    <ChevronRight size={16} />
+                  </button>
+                </div>
               </div>
             </div>
-            <div className="showreel-media" onClick={() => setSelectedProject(featuredProject)}>
+
+            <div
+              key={currentSlide.id}
+              className={`showreel-media ${currentSlide.aspectRatio === '9:16' ? 'is-vertical' : ''}`}
+              onClick={() => setSelectedProject(currentSlide)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setSelectedProject(currentSlide);
+                }
+              }}
+              aria-label={`Play ${currentSlide.title}`}
+            >
+              {currentSlide.aspectRatio === '9:16' && (
+                <img
+                  src={getProjectThumbnail(currentSlide)}
+                  onError={(e) => handleThumbnailFallback(e, currentSlide)}
+                  onLoad={(e) => {
+                    if (e.currentTarget.naturalWidth <= 120) handleThumbnailFallback(e, currentSlide);
+                  }}
+                  alt=""
+                  aria-hidden="true"
+                  className="showreel-backdrop"
+                />
+              )}
               <img
-                src={getProjectThumbnail(featuredProject)}
-                onError={(e) => handleThumbnailFallback(e, featuredProject)}
+                src={getProjectThumbnail(currentSlide)}
+                onError={(e) => handleThumbnailFallback(e, currentSlide)}
                 onLoad={(e) => {
-                  if (e.currentTarget.naturalWidth <= 120) handleThumbnailFallback(e, featuredProject);
+                  if (e.currentTarget.naturalWidth <= 120) handleThumbnailFallback(e, currentSlide);
                 }}
-                alt="Showreel Thumbnail"
+                alt={currentSlide.title}
+                className="showreel-main-img"
               />
+              <span className="showreel-slide-badge">
+                {String(activeSlide + 1).padStart(2, '0')} / {String(showreelSlides.length).padStart(2, '0')} · {currentSlide.aspectRatio}
+              </span>
               <div className="play-overlay">
                 <Play size={36} fill="white" />
               </div>
