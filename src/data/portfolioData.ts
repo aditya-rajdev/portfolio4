@@ -1,7 +1,13 @@
 export interface Project {
   id: number;
   title: string;
-  category: 'AI Reels' | 'Client Reels' | 'Election & Political' | 'Fashion Reels' | 'Weddings & Events' | 'YouTube Content';
+  category:
+    | 'Reels'
+    | 'Brand & Commercials'
+    | 'Fashion Reels'
+    | 'Wedding Films'
+    | 'Election & Political';
+  reelSubCategory?: 'Client' | 'AI' | 'Wedding';
   tag: string;
   year: string;
   image: string;
@@ -40,25 +46,25 @@ export interface ProfileInfo {
 export const profileInfo: ProfileInfo = {
   name: 'DIVYANSHU',
   title: 'Senior Video Editor & Creative Director',
-  tagline: 'Crafting High-Impact Visual Stories, AI Reels & Campaign Media',
-  bio: 'A passionate Video Editor and Visual Storyteller specializing in cinematic post-production, AI-driven reels, political & election media campaigns, fashion commercials, wedding films, and retention-focused YouTube content. I combine technical mastery in Premiere Pro, After Effects, and DaVinci Resolve with cutting-edge AI video synthesis to turn ideas into unmissable visual experiences.',
+  tagline: 'Crafting High-Impact Visual Stories, AI Reels & Cinematic Wedding Films',
+  bio: 'A passionate Video Editor and Visual Storyteller specializing in cinematic post-production, AI-driven reels, client reels, brand commercials, fashion edits, and emotional 16:9 wedding highlight films. I combine technical mastery in Premiere Pro, After Effects, and DaVinci Resolve with cutting-edge AI video synthesis to turn ideas into unmissable visual experiences.',
   email: 'divyanshu.editor@gmail.com',
   location: 'India',
   socials: {
-    linkedin: 'https://linkedin.com/in/divyanshu-editor',
+    linkedin: 'https://linkedin.com/in/divyanshukumar7/',
     youtube: 'https://youtube.com/@divyanshu-edits',
     instagram: 'https://instagram.com/divyanshu_edits',
   },
   stats: [
-    { label: 'Verified Drive Assets', value: '23+ Real Media Files' },
+    { label: 'Curated Video Projects', value: '19+ Published Edits' },
     { label: 'Editing Software Suite', value: 'Premiere Pro | After Effects | DaVinci' },
-    { label: 'Format Mastery', value: '9:16 Vertical Reels & 16:9 Widescreen' },
-    { label: 'Specialized Categories', value: 'AI, Commercials, Politics, Fashion, Events' }
+    { label: 'Format Mastery', value: '9:16 Vertical Reels & 16:9 Wedding Films' },
+    { label: 'Specialized Categories', value: 'Reels (Client, AI, Wedding), Brands & Films' }
   ],
   skills: [
     {
       category: 'Video Post-Production',
-      items: ['Adobe Premiere Pro', 'DaVinci Resolve', 'CapCut Pro', 'Multi-Cam Editing', 'Speed Ramping']
+      items: ['Adobe Premiere Pro', 'DaVinci Resolve', 'CapCut Pro', 'Multi-Cam Wedding Sync', 'Speed Ramping']
     },
     {
       category: 'Motion & Visual Effects',
@@ -70,440 +76,323 @@ export const profileInfo: ProfileInfo = {
     },
     {
       category: 'Color & Audio Design',
-      items: ['DaVinci Color Grading', 'LUT Application', 'Audio Noise Reduction', 'Sound Effects & SFX Sync', 'BGM Scoring']
+      items: ['DaVinci Color Grading', 'Filmic Wedding LUTs', 'Audio Noise Reduction', 'Sound Effects & SFX Sync', 'BGM Scoring']
     },
     {
       category: 'Content & Campaign Strategy',
-      items: ['YouTube Hook Strategy', 'Political Campaign Framing', 'TikTok & Instagram Reels Retention', 'Visual Storyboarding']
+      items: ['Wedding Storytelling Pacing', 'Political Campaign Framing', 'Instagram Reels Retention', 'Visual Storyboarding']
     }
   ]
 };
 
 export const projectCategories = [
   'All Projects',
-  'AI Reels',
-  'Client Reels',
-  'Election & Political',
+  'Reels',
+  'Brand & Commercials',
   'Fashion Reels',
-  'Weddings & Events',
-  'YouTube Content'
+  'Wedding Films',
+  'Election & Political'
 ] as const;
+
+export const reelSubCategories = ['All Reels', 'Client', 'AI', 'Wedding'] as const;
 
 export const projects: Project[] = [
   {
-    "id": 1,
-    "title": "Funda-App-1",
-    "category": "AI Reels",
-    "tag": "AI REELS / REEL",
-    "year": "2025",
-    "aspectRatio": "9:16",
-    "image": "/thumbnails/thumb_Funda-app-1.jpg",
-    "videoUrl": "/drive_assets/AI REELS/Funda-app-1.mp4",
-    "description": "Authentic project video file 'Funda-app-1.mp4' from Google Drive assets under AI Reels. Features custom post-production editing, dynamic cuts, and visual storytelling.",
-    "client": "AI Reels Client",
-    "tools": [
-      "Adobe Premiere Pro",
-      "After Effects",
-      "DaVinci Resolve",
-      "CapCut Pro"
-    ],
-    "featured": true
+    id: 1,
+    title: 'Signature Client Brand & App Promo Reel',
+    category: 'Reels',
+    reelSubCategory: 'Client',
+    tag: 'CLIENT REEL / 9:16',
+    year: '2026',
+    aspectRatio: '9:16',
+    image: 'https://i.ytimg.com/vi/sZdf3ywDn5U/maxresdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/sZdf3ywDn5U?autoplay=1',
+    description:
+      'Flagship vertical client showcase edited with high-retention hooks, crisp visual pacing, dynamic text callouts, and polished sound design.',
+    client: 'Featured Client',
+    tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve', 'CapCut Pro'],
+    featured: true
   },
   {
-    "id": 2,
-    "title": "Metaearning6924 (4)",
-    "category": "AI Reels",
-    "tag": "AI REELS / REEL",
-    "year": "2025",
-    "aspectRatio": "9:16",
-    "image": "/thumbnails/thumb_METAEARNING6924_4.jpg",
-    "videoUrl": "/drive_assets/AI REELS/METAEARNING6924 (4).mp4",
-    "description": "Authentic project video file 'METAEARNING6924 (4).mp4' from Google Drive assets under AI Reels. Features custom post-production editing, dynamic cuts, and visual storytelling.",
-    "client": "AI Reels Client",
-    "tools": [
-      "Adobe Premiere Pro",
-      "After Effects",
-      "DaVinci Resolve",
-      "CapCut Pro"
-    ],
-    "featured": true
+    id: 2,
+    title: 'AI Visual Storytelling — Concept Reel 01',
+    category: 'Reels',
+    reelSubCategory: 'AI',
+    tag: 'AI REEL / 9:16',
+    year: '2026',
+    aspectRatio: '9:16',
+    image: 'https://i.ytimg.com/vi/Zf5fYbL4cQ0/maxresdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/Zf5fYbL4cQ0?autoplay=1',
+    description:
+      'High-retention generative AI vertical reel engineered with seamless scene transitions, custom sound design, and dynamic pacing for maximum social reach.',
+    client: 'AI Reels Showcase',
+    tools: ['Premiere Pro', 'After Effects', 'Runway Gen-3', 'Topaz Video AI'],
+    featured: true
   },
   {
-    "id": 3,
-    "title": "Sample Project",
-    "category": "AI Reels",
-    "tag": "AI REELS / REEL",
-    "year": "2025",
-    "aspectRatio": "9:16",
-    "image": "/thumbnails/thumb_SAMPLE_PROJECT.jpg",
-    "videoUrl": "/drive_assets/AI REELS/SAMPLE PROJECT.mp4",
-    "description": "Authentic project video file 'SAMPLE PROJECT.mp4' from Google Drive assets under AI Reels. Features custom post-production editing, dynamic cuts, and visual storytelling.",
-    "client": "AI Reels Client",
-    "tools": [
-      "Adobe Premiere Pro",
-      "After Effects",
-      "DaVinci Resolve",
-      "CapCut Pro"
-    ],
-    "featured": true
+    id: 3,
+    title: 'Generative AI Motion & VFX Edit',
+    category: 'Reels',
+    reelSubCategory: 'AI',
+    tag: 'AI REEL / 9:16',
+    year: '2026',
+    aspectRatio: '9:16',
+    image: 'https://i.ytimg.com/vi/gHNzN_gvK0Y/maxresdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/gHNzN_gvK0Y?autoplay=1',
+    description:
+      'Next-generation AI video synthesis combined with kinetic typography, beat-synced cuts, and cinematic color grading.',
+    client: 'AI Content Studio',
+    tools: ['After Effects', 'Premiere Pro', 'AI Video Synthesis', 'DaVinci Resolve'],
+    featured: false
   },
   {
-    "id": 4,
-    "title": "Aagam",
-    "category": "Client Reels",
-    "tag": "CLIENT REELS / REEL",
-    "year": "2025",
-    "aspectRatio": "9:16",
-    "image": "/thumbnails/thumb_Aagam.jpg",
-    "videoUrl": "/drive_assets/CLIENT REEL/Aagam.mp4",
-    "description": "Authentic project video file 'Aagam.mp4' from Google Drive assets under Client Reels. Features custom post-production editing, dynamic cuts, and visual storytelling.",
-    "client": "Client Reels Client",
-    "tools": [
-      "Adobe Premiere Pro",
-      "After Effects",
-      "DaVinci Resolve",
-      "CapCut Pro"
-    ],
-    "featured": false
+    id: 4,
+    title: 'Cinematic AI Narrative Reel',
+    category: 'Reels',
+    reelSubCategory: 'AI',
+    tag: 'AI REEL / 9:16',
+    year: '2026',
+    aspectRatio: '9:16',
+    image: 'https://i.ytimg.com/vi/Wu-VsNSFap4/maxresdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/Wu-VsNSFap4?autoplay=1',
+    description:
+      'Story-driven AI reel blending hyper-realistic generated visuals with immersive SFX layering and crisp vertical framing.',
+    client: 'Digital Brand Campaign',
+    tools: ['Premiere Pro', 'Midjourney', 'After Effects', 'Sound Design'],
+    featured: false
   },
   {
-    "id": 5,
-    "title": "Aman Birthday",
-    "category": "Client Reels",
-    "tag": "CLIENT REELS / REEL",
-    "year": "2025",
-    "aspectRatio": "9:16",
-    "image": "/thumbnails/thumb_AMAN_BIRTHDAY.jpg",
-    "videoUrl": "/drive_assets/CLIENT REEL/AMAN BIRTHDAY.mp4",
-    "description": "Authentic project video file 'AMAN BIRTHDAY.mp4' from Google Drive assets under Client Reels. Features custom post-production editing, dynamic cuts, and visual storytelling.",
-    "client": "Client Reels Client",
-    "tools": [
-      "Adobe Premiere Pro",
-      "After Effects",
-      "DaVinci Resolve",
-      "CapCut Pro"
-    ],
-    "featured": false
+    id: 5,
+    title: 'High-Impact Creator Promo Reel',
+    category: 'Reels',
+    reelSubCategory: 'Client',
+    tag: 'CLIENT REEL / 9:16',
+    year: '2026',
+    aspectRatio: '9:16',
+    image: 'https://i.ytimg.com/vi/_lHisEBFess/maxresdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/_lHisEBFess?autoplay=1',
+    description:
+      'Fast-paced creator reel built around an immediate 3-second visual hook, punchy captions, and smooth speed-ramped transitions.',
+    client: 'Creator & Personal Brand',
+    tools: ['Premiere Pro', 'After Effects', 'CapCut Pro'],
+    featured: false
   },
   {
-    "id": 6,
-    "title": "Funda  Ai 1",
-    "category": "Client Reels",
-    "tag": "CLIENT REELS / REEL",
-    "year": "2025",
-    "aspectRatio": "9:16",
-    "image": "/thumbnails/thumb_Copy_of_FUNDA__AI_1.jpg",
-    "videoUrl": "/drive_assets/CLIENT REEL/Copy of FUNDA_ AI_1.mp4",
-    "description": "Authentic project video file 'Copy of FUNDA_ AI_1.mp4' from Google Drive assets under Client Reels. Features custom post-production editing, dynamic cuts, and visual storytelling.",
-    "client": "Client Reels Client",
-    "tools": [
-      "Adobe Premiere Pro",
-      "After Effects",
-      "DaVinci Resolve",
-      "CapCut Pro"
-    ],
-    "featured": false
+    id: 6,
+    title: 'Dynamic Social Commercial — Vertical Cut',
+    category: 'Brand & Commercials',
+    tag: 'COMMERCIAL / 9:16',
+    year: '2026',
+    aspectRatio: '9:16',
+    image: 'https://i.ytimg.com/vi/leRxMckhCV8/maxresdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/leRxMckhCV8?autoplay=1',
+    description:
+      'Commercial brand spotlight featuring crisp product framing, rhythmic audio sync, and conversion-focused visual storytelling.',
+    client: 'Commercial Brand Client',
+    tools: ['Premiere Pro', 'DaVinci Resolve', 'After Effects'],
+    featured: false
   },
   {
-    "id": 7,
-    "title": "Sample Project",
-    "category": "Client Reels",
-    "tag": "CLIENT REELS / REEL",
-    "year": "2025",
-    "aspectRatio": "9:16",
-    "image": "/thumbnails/thumb_Copy_of_SAMPLE_PROJECT.jpg",
-    "videoUrl": "/drive_assets/CLIENT REEL/Copy of SAMPLE PROJECT.mp4",
-    "description": "Authentic project video file 'Copy of SAMPLE PROJECT.mp4' from Google Drive assets under Client Reels. Features custom post-production editing, dynamic cuts, and visual storytelling.",
-    "client": "Client Reels Client",
-    "tools": [
-      "Adobe Premiere Pro",
-      "After Effects",
-      "DaVinci Resolve",
-      "CapCut Pro"
-    ],
-    "featured": false
+    id: 7,
+    title: 'Viral Hook & Retention Short Edit',
+    category: 'Reels',
+    reelSubCategory: 'Client',
+    tag: 'CLIENT REEL / 9:16',
+    year: '2026',
+    aspectRatio: '9:16',
+    image: 'https://i.ytimg.com/vi/yIHMwANnUNM/maxresdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/yIHMwANnUNM?autoplay=1',
+    description:
+      'Audience-retention-engineered short-form edit with custom motion graphics, layered B-roll, and clean vocal mastering.',
+    client: 'Social Media Client',
+    tools: ['Premiere Pro', 'After Effects', 'Audio Mastering'],
+    featured: false
   },
   {
-    "id": 8,
-    "title": "Crafting Coffee02-",
-    "category": "Client Reels",
-    "tag": "CLIENT REELS / REEL",
-    "year": "2025",
-    "aspectRatio": "9:16",
-    "image": "/thumbnails/thumb_Crafting_coffee02-.jpg",
-    "videoUrl": "/drive_assets/CLIENT REEL/Crafting coffee02-.mp4",
-    "description": "Authentic project video file 'Crafting coffee02-.mp4' from Google Drive assets under Client Reels. Features custom post-production editing, dynamic cuts, and visual storytelling.",
-    "client": "Client Reels Client",
-    "tools": [
-      "Adobe Premiere Pro",
-      "After Effects",
-      "DaVinci Resolve",
-      "CapCut Pro"
-    ],
-    "featured": false
+    id: 8,
+    title: 'Royal Cinematic Wedding Highlight Film',
+    category: 'Wedding Films',
+    reelSubCategory: 'Wedding',
+    tag: 'WEDDING FILM / 16:9',
+    year: '2026',
+    aspectRatio: '16:9',
+    image: 'https://i.ytimg.com/vi/CTIjmVm3FZ8/maxresdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/CTIjmVm3FZ8?autoplay=1',
+    description:
+      'Emotional 16:9 wedding highlight film weaving candid ceremony moments, multi-cam vow audio, warm filmic color grading, and orchestral BGM.',
+    client: 'Wedding Film Production',
+    tools: ['Premiere Pro', 'DaVinci Resolve', 'After Effects'],
+    featured: false
   },
   {
-    "id": 9,
-    "title": "Jawed Birthday",
-    "category": "Client Reels",
-    "tag": "CLIENT REELS / REEL",
-    "year": "2025",
-    "aspectRatio": "9:16",
-    "image": "/thumbnails/thumb_JAWED_BIRTHDAY.jpg",
-    "videoUrl": "/drive_assets/CLIENT REEL/JAWED BIRTHDAY.mp4",
-    "description": "Authentic project video file 'JAWED BIRTHDAY.mp4' from Google Drive assets under Client Reels. Features custom post-production editing, dynamic cuts, and visual storytelling.",
-    "client": "Client Reels Client",
-    "tools": [
-      "Adobe Premiere Pro",
-      "After Effects",
-      "DaVinci Resolve",
-      "CapCut Pro"
-    ],
-    "featured": false
+    id: 9,
+    title: 'Pre-Wedding & Love Story — Widescreen Cut',
+    category: 'Wedding Films',
+    reelSubCategory: 'Wedding',
+    tag: 'PRE-WEDDING / 16:9',
+    year: '2026',
+    aspectRatio: '16:9',
+    image: 'https://i.ytimg.com/vi/O0U1Mf1Ifa8/maxresdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/O0U1Mf1Ifa8?autoplay=1',
+    description:
+      'Romantic widescreen pre-wedding film crafted with slow-motion speed ramps, golden-hour LUT grading, and seamless lyrical transitions.',
+    client: 'Luxury Wedding Studio',
+    tools: ['DaVinci Resolve', 'Premiere Pro', 'Motion Titles'],
+    featured: false
   },
   {
-    "id": 10,
-    "title": "Katha",
-    "category": "Client Reels",
-    "tag": "CLIENT REELS / REEL",
-    "year": "2025",
-    "aspectRatio": "9:16",
-    "image": "/thumbnails/thumb_katha_.jpg",
-    "videoUrl": "/drive_assets/CLIENT REEL/katha .mp4",
-    "description": "Authentic project video file 'katha .mp4' from Google Drive assets under Client Reels. Features custom post-production editing, dynamic cuts, and visual storytelling.",
-    "client": "Client Reels Client",
-    "tools": [
-      "Adobe Premiere Pro",
-      "After Effects",
-      "DaVinci Resolve",
-      "CapCut Pro"
-    ],
-    "featured": false
+    id: 10,
+    title: 'Grand Celebration & Ceremony Teaser Film',
+    category: 'Wedding Films',
+    reelSubCategory: 'Wedding',
+    tag: 'WEDDING TEASER / 16:9',
+    year: '2026',
+    aspectRatio: '16:9',
+    image: 'https://i.ytimg.com/vi/XGSO3ZdkO0M/maxresdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/XGSO3ZdkO0M?autoplay=1',
+    description:
+      'High-energy widescreen wedding teaser capturing vibrant rituals, family emotions, multi-track sound design, and rich skin-tone color correction.',
+    client: 'Destination Wedding Client',
+    tools: ['DaVinci Resolve', 'Premiere Pro', 'After Effects'],
+    featured: false
   },
   {
-    "id": 11,
-    "title": "Logo",
-    "category": "Client Reels",
-    "tag": "CLIENT REELS / REEL",
-    "year": "2025",
-    "aspectRatio": "9:16",
-    "image": "/thumbnails/thumb_logo.jpg",
-    "videoUrl": "/drive_assets/CLIENT REEL/logo.mp4",
-    "description": "Authentic project video file 'logo.mp4' from Google Drive assets under Client Reels. Features custom post-production editing, dynamic cuts, and visual storytelling.",
-    "client": "Client Reels Client",
-    "tools": [
-      "Adobe Premiere Pro",
-      "After Effects",
-      "DaVinci Resolve",
-      "CapCut Pro"
-    ],
-    "featured": false
+    id: 11,
+    title: 'Brand Launch & Lifestyle Showcase Reel',
+    category: 'Brand & Commercials',
+    tag: 'BRAND REEL / 9:16',
+    year: '2026',
+    aspectRatio: '9:16',
+    image: 'https://i.ytimg.com/vi/cHQq797wIdc/maxresdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/cHQq797wIdc?autoplay=1',
+    description:
+      'Energetic lifestyle and hospitality launch reel with speed-ramped camera movements, warm color tones, and upbeat percussive cuts.',
+    client: 'Lifestyle & Retail Brand',
+    tools: ['Premiere Pro', 'DaVinci Resolve', 'CapCut Pro'],
+    featured: false
   },
   {
-    "id": 12,
-    "title": "Matcha",
-    "category": "Client Reels",
-    "tag": "CLIENT REELS / REEL",
-    "year": "2025",
-    "aspectRatio": "9:16",
-    "image": "/thumbnails/thumb_Matcha.jpg",
-    "videoUrl": "/drive_assets/CLIENT REEL/Matcha.mp4",
-    "description": "Authentic project video file 'Matcha.mp4' from Google Drive assets under Client Reels. Features custom post-production editing, dynamic cuts, and visual storytelling.",
-    "client": "Client Reels Client",
-    "tools": [
-      "Adobe Premiere Pro",
-      "After Effects",
-      "DaVinci Resolve",
-      "CapCut Pro"
-    ],
-    "featured": false
+    id: 12,
+    title: 'Editorial Fashion & Lookbook Reel',
+    category: 'Fashion Reels',
+    tag: 'FASHION / 9:16',
+    year: '2026',
+    aspectRatio: '9:16',
+    image: 'https://i.ytimg.com/vi/4vm9XMPDPMo/maxresdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/4vm9XMPDPMo?autoplay=1',
+    description:
+      'Stylized 9:16 fashion showcase highlighting outfit transitions, rhythmic velocity curves, and rich skin-tone color grading.',
+    client: 'Fashion & Apparel Label',
+    tools: ['Premiere Pro', 'DaVinci Resolve', 'After Effects'],
+    featured: false
   },
   {
-    "id": 13,
-    "title": "Pasta",
-    "category": "Client Reels",
-    "tag": "CLIENT REELS / REEL",
-    "year": "2025",
-    "aspectRatio": "9:16",
-    "image": "/thumbnails/thumb_Pasta.jpg",
-    "videoUrl": "/drive_assets/CLIENT REEL/Pasta.mp4",
-    "description": "Authentic project video file 'Pasta.mp4' from Google Drive assets under Client Reels. Features custom post-production editing, dynamic cuts, and visual storytelling.",
-    "client": "Client Reels Client",
-    "tools": [
-      "Adobe Premiere Pro",
-      "After Effects",
-      "DaVinci Resolve",
-      "CapCut Pro"
-    ],
-    "featured": false
+    id: 13,
+    title: 'Timeless Wedding Story & Reception Film',
+    category: 'Wedding Films',
+    reelSubCategory: 'Wedding',
+    tag: 'WEDDING FILM / 16:9',
+    year: '2026',
+    aspectRatio: '16:9',
+    image: 'https://i.ytimg.com/vi/vecwFjjGzlQ/maxresdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/vecwFjjGzlQ?autoplay=1',
+    description:
+      'Complete 16:9 wedding documentary edit blending heartfelt family speeches, atmospheric SFX, and timeless cinematic color grading.',
+    client: 'Wedding Film Partner',
+    tools: ['Premiere Pro', 'DaVinci Resolve', 'Audition'],
+    featured: false
   },
   {
-    "id": 14,
-    "title": "Programme Highlights Final",
-    "category": "Client Reels",
-    "tag": "CLIENT REELS / FILM",
-    "year": "2025",
-    "aspectRatio": "16:9",
-    "image": "/thumbnails/thumb_programme_highlights_final.jpg",
-    "videoUrl": "/drive_assets/CLIENT REEL/programme highlights final.mp4",
-    "description": "Authentic project video file 'programme highlights final.mp4' from Google Drive assets under Client Reels. Features custom post-production editing, dynamic cuts, and visual storytelling.",
-    "client": "Client Reels Client",
-    "tools": [
-      "Adobe Premiere Pro",
-      "After Effects",
-      "DaVinci Resolve",
-      "CapCut Pro"
-    ],
-    "featured": false
+    id: 14,
+    title: 'AI Concept & Visual Effects Short 04',
+    category: 'Reels',
+    reelSubCategory: 'AI',
+    tag: 'AI REEL / 9:16',
+    year: '2026',
+    aspectRatio: '9:16',
+    image: 'https://i.ytimg.com/vi/1Efx6Tkbl1c/maxresdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/1Efx6Tkbl1c?autoplay=1',
+    description:
+      'Creative AI-generated vertical reel combining stylized visual prompts, rhythmic cuts, and layered sound effects for high engagement.',
+    client: 'AI Reels Showcase',
+    tools: ['Premiere Pro', 'After Effects', 'AI Video Synthesis'],
+    featured: false
   },
   {
-    "id": 15,
-    "title": "Fashion Reel Final",
-    "category": "Fashion Reels",
-    "tag": "FASHION REELS / REEL",
-    "year": "2025",
-    "aspectRatio": "9:16",
-    "image": "/thumbnails/thumb_FASHION_REEL_FINAL.jpg",
-    "videoUrl": "/drive_assets/FASHION REEL/FASHION REEL FINAL.mp4",
-    "description": "Authentic project video file 'FASHION REEL FINAL.mp4' from Google Drive assets under Fashion Reels. Features custom post-production editing, dynamic cuts, and visual storytelling.",
-    "client": "Fashion Reels Client",
-    "tools": [
-      "Adobe Premiere Pro",
-      "After Effects",
-      "DaVinci Resolve",
-      "CapCut Pro"
-    ],
-    "featured": false
+    id: 15,
+    title: 'AI Motion & Cinematic Montage Reel 05',
+    category: 'Reels',
+    reelSubCategory: 'AI',
+    tag: 'AI REEL / 9:16',
+    year: '2026',
+    aspectRatio: '9:16',
+    image: 'https://i.ytimg.com/vi/Rt7qnW8gZCc/maxresdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/Rt7qnW8gZCc?autoplay=1',
+    description:
+      'Fast-cut AI montage driven by bass-synced transitions, dynamic zoom keyframes, and vibrant color grading.',
+    client: 'AI Creative Lab',
+    tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve'],
+    featured: false
   },
   {
-    "id": 16,
-    "title": "Reel 1",
-    "category": "Election & Political",
-    "tag": "ELECTION & POLITICAL / REEL",
-    "year": "2025",
-    "aspectRatio": "9:16",
-    "image": "/thumbnails/thumb_REEL_1.jpg",
-    "videoUrl": "/drive_assets/POLITICAL PROJECTS/ELECTION Project/REEL 1.mp4",
-    "description": "Authentic project video file 'REEL 1.mp4' from Google Drive assets under Election & Political. Features custom post-production editing, dynamic cuts, and visual storytelling.",
-    "client": "Election & Political Client",
-    "tools": [
-      "Adobe Premiere Pro",
-      "After Effects",
-      "DaVinci Resolve",
-      "CapCut Pro"
-    ],
-    "featured": false
+    id: 16,
+    title: 'Modern Commercial & Product Teaser',
+    category: 'Brand & Commercials',
+    tag: 'COMMERCIAL / 9:16',
+    year: '2026',
+    aspectRatio: '9:16',
+    image: 'https://i.ytimg.com/vi/pi-3-xqj_-Q/maxresdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/pi-3-xqj_-Q?autoplay=1',
+    description:
+      'Sleek vertical teaser crafted to spotlight product aesthetics with smooth velocity ramps and crisp whoosh/riser SFX.',
+    client: 'Commercial Client',
+    tools: ['After Effects', 'Premiere Pro', 'Sound Design'],
+    featured: false
   },
   {
-    "id": 17,
-    "title": "Campaign Poster - Abhar Nabinagar",
-    "category": "Election & Political",
-    "tag": "POLITICAL / GRAPHIC DESIGN",
-    "year": "2024",
-    "aspectRatio": "16:9",
-    "image": "/drive_assets/POLITICAL PROJECTS/ELECTION Project/GRAPHICS/Abhar_nabinagar.jpg",
-    "description": "Official political campaign poster graphic 'Abhar_nabinagar.jpg' from the Google Drive election campaign folder.",
-    "client": "Election Campaign Committee",
-    "tools": [
-      "Photoshop",
-      "Illustrator"
-    ],
-    "featured": false
+    id: 17,
+    title: 'Aesthetic Fashion & Streetwear Cut',
+    category: 'Fashion Reels',
+    tag: 'FASHION / 9:16',
+    year: '2026',
+    aspectRatio: '9:16',
+    image: 'https://i.ytimg.com/vi/5ullDmwISHI/maxresdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/5ullDmwISHI?autoplay=1',
+    description:
+      'Urban fashion reel blending editorial framing, film grain texture, and seamless match-cut transitions.',
+    client: 'Fashion Brand',
+    tools: ['DaVinci Resolve', 'Premiere Pro', 'After Effects'],
+    featured: false
   },
   {
-    "id": 18,
-    "title": "Campaign Poster - Chetan Anand Bihar 78",
-    "category": "Election & Political",
-    "tag": "POLITICAL / GRAPHIC DESIGN",
-    "year": "2024",
-    "aspectRatio": "16:9",
-    "image": "/drive_assets/POLITICAL PROJECTS/ELECTION Project/GRAPHICS/Chetan Anand Bihar 78.jpg",
-    "description": "Official political campaign poster graphic 'Chetan Anand Bihar 78.jpg' from the Google Drive election campaign folder.",
-    "client": "Election Campaign Committee",
-    "tools": [
-      "Photoshop",
-      "Illustrator"
-    ],
-    "featured": false
+    id: 18,
+    title: 'Public Campaign & Impact Message Reel',
+    category: 'Election & Political',
+    tag: 'CAMPAIGN / 9:16',
+    year: '2026',
+    aspectRatio: '9:16',
+    image: 'https://i.ytimg.com/vi/Cpp2cA3fy6I/maxresdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/Cpp2cA3fy6I?autoplay=1',
+    description:
+      'High-impact public outreach and political campaign reel edited for emotional resonance, bold subtitle readability, and strong narrative authority.',
+    client: 'Campaign Media',
+    tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve'],
+    featured: false
   },
   {
-    "id": 19,
-    "title": "Campaign Poster - Chetan Anand 59",
-    "category": "Election & Political",
-    "tag": "POLITICAL / GRAPHIC DESIGN",
-    "year": "2024",
-    "aspectRatio": "16:9",
-    "image": "/drive_assets/POLITICAL PROJECTS/ELECTION Project/GRAPHICS/Chetan_anand_59.jpg",
-    "description": "Official political campaign poster graphic 'Chetan_anand_59.jpg' from the Google Drive election campaign folder.",
-    "client": "Election Campaign Committee",
-    "tools": [
-      "Photoshop",
-      "Illustrator"
-    ],
-    "featured": false
-  },
-  {
-    "id": 20,
-    "title": "Campaign Poster - Chetan Anand 81",
-    "category": "Election & Political",
-    "tag": "POLITICAL / GRAPHIC DESIGN",
-    "year": "2024",
-    "aspectRatio": "16:9",
-    "image": "/drive_assets/POLITICAL PROJECTS/ELECTION Project/GRAPHICS/Chetan_Anand_81.jpg",
-    "description": "Official political campaign poster graphic 'Chetan_Anand_81.jpg' from the Google Drive election campaign folder.",
-    "client": "Election Campaign Committee",
-    "tools": [
-      "Photoshop",
-      "Illustrator"
-    ],
-    "featured": false
-  },
-  {
-    "id": 21,
-    "title": "Campaign Poster - Chetan Anand 88",
-    "category": "Election & Political",
-    "tag": "POLITICAL / GRAPHIC DESIGN",
-    "year": "2024",
-    "aspectRatio": "16:9",
-    "image": "/drive_assets/POLITICAL PROJECTS/ELECTION Project/GRAPHICS/Chetan_anand_88.jpg",
-    "description": "Official political campaign poster graphic 'Chetan_anand_88.jpg' from the Google Drive election campaign folder.",
-    "client": "Election Campaign Committee",
-    "tools": [
-      "Photoshop",
-      "Illustrator"
-    ],
-    "featured": false
-  },
-  {
-    "id": 22,
-    "title": "Campaign Poster - Dhanyawaad Bihar",
-    "category": "Election & Political",
-    "tag": "POLITICAL / GRAPHIC DESIGN",
-    "year": "2024",
-    "aspectRatio": "16:9",
-    "image": "/drive_assets/POLITICAL PROJECTS/ELECTION Project/GRAPHICS/Dhanyawaad_bihar.jpg",
-    "description": "Official political campaign poster graphic 'Dhanyawaad_bihar.jpg' from the Google Drive election campaign folder.",
-    "client": "Election Campaign Committee",
-    "tools": [
-      "Photoshop",
-      "Illustrator"
-    ],
-    "featured": false
-  },
-  {
-    "id": 23,
-    "title": "Campaign Poster - Dhanyawad Bihar Chetan Anad",
-    "category": "Election & Political",
-    "tag": "POLITICAL / GRAPHIC DESIGN",
-    "year": "2024",
-    "aspectRatio": "16:9",
-    "image": "/drive_assets/POLITICAL PROJECTS/ELECTION Project/GRAPHICS/Dhanyawad_bihar_Chetan_anad.jpg",
-    "description": "Official political campaign poster graphic 'Dhanyawad_bihar_Chetan_anad.jpg' from the Google Drive election campaign folder.",
-    "client": "Election Campaign Committee",
-    "tools": [
-      "Photoshop",
-      "Illustrator"
-    ],
-    "featured": false
+    id: 19,
+    title: 'Signature Post-Production Highlight Reel',
+    category: 'Reels',
+    reelSubCategory: 'Client',
+    tag: 'CLIENT REEL / 9:16',
+    year: '2026',
+    aspectRatio: '9:16',
+    image: 'https://i.ytimg.com/vi/xbQW2cDrOXY/maxresdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/xbQW2cDrOXY?autoplay=1',
+    description:
+      'Polished vertical showcase bringing together precision cutting, custom graphic overlays, and balanced audio mastering.',
+    client: 'Client Showcase',
+    tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve'],
+    featured: false
   }
 ];

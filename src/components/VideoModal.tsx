@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { X, Play, Volume2, Maximize2, Tag, Calendar, User, ExternalLink, Sparkles } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { X, Play, Tag, User, ExternalLink, Sparkles } from 'lucide-react';
 import { Project } from '../data/portfolioData';
 
 interface VideoModalProps {
@@ -8,7 +8,50 @@ interface VideoModalProps {
   onDiscuss?: (project: Project) => void;
 }
 
+declare global {
+  interface Window {
+    YT?: any;
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
+export function extractYouTubeId(url?: string): string | null {
+  if (!url) return null;
+  const match = url.match(
+    /(?:youtube\.com\/(?:embed\/|shorts\/|watch\?v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+  );
+  return match ? match[1] : null;
+}
+
+export function getProjectThumbnail(project: Project): string {
+  const ytId = extractYouTubeId(project.embedUrl || project.videoUrl);
+  if (ytId) {
+    return `https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg`;
+  }
+  return project.image;
+}
+
+export function handleThumbnailFallback(
+  e: React.SyntheticEvent<HTMLImageElement, Event>,
+  project: Project
+) {
+  const img = e.currentTarget;
+  const ytId = extractYouTubeId(project.embedUrl || project.videoUrl);
+  if (!ytId) return;
+
+  if (img.src.includes('maxresdefault.jpg')) {
+    img.src = `https://i.ytimg.com/vi/${ytId}/sddefault.jpg`;
+  } else if (img.src.includes('sddefault.jpg')) {
+    img.src = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+  }
+}
+
 export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onDiscuss }) => {
+  const playerHostRef = useRef<HTMLDivElement | null>(null);
+  const ytPlayerRef = useRef<any>(null);
+
+  const ytId = project ? extractYouTubeId(project.embedUrl || project.videoUrl) : null;
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -23,7 +66,83 @@ export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onDisc
     };
   }, [project, onClose]);
 
+  useEffect(() => {
+    if (!project || !ytId || !playerHostRef.current) return;
+
+    let destroyed = false;
+
+    const initPlayer = () => {
+      if (destroyed || !playerHostRef.current || !window.YT?.Player) return;
+
+      playerHostRef.current.innerHTML = '';
+      const targetEl = document.createElement('div');
+      playerHostRef.current.appendChild(targetEl);
+
+      ytPlayerRef.current = new window.YT.Player(targetEl, {
+        videoId: ytId,
+        width: '100%',
+        height: '100%',
+        playerVars: {
+          autoplay: 1,
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1,
+          vq: 'hd1080'
+        },
+        events: {
+          onReady: (event: any) => {
+            try {
+              event.target.setPlaybackQualityRange?.('hd720', 'hd1080');
+              event.target.setPlaybackQuality?.('hd1080');
+              event.target.playVideo?.();
+            } catch {
+              // Ignore if player restricts quality override
+            }
+          },
+          onStateChange: (event: any) => {
+            if (event.data === 1) {
+              try {
+                event.target.setPlaybackQualityRange?.('hd720', 'hd1080');
+                event.target.setPlaybackQuality?.('hd1080');
+              } catch {
+                // Fallback to YouTube adaptive bitrate on very low network
+              }
+            }
+          }
+        }
+      });
+    };
+
+    if (window.YT && window.YT.Player) {
+      initPlayer();
+    } else {
+      const existingScript = document.querySelector('script[src="https://www.youtube.com/iframe_api"]');
+      if (!existingScript) {
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.body.appendChild(tag);
+      }
+      const prevReady = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        prevReady?.();
+        initPlayer();
+      };
+    }
+
+    return () => {
+      destroyed = true;
+      try {
+        ytPlayerRef.current?.destroy?.();
+      } catch {
+        // Ignore cleanup errors
+      }
+      ytPlayerRef.current = null;
+    };
+  }, [project, ytId]);
+
   if (!project) return null;
+
+  const thumbnailSrc = getProjectThumbnail(project);
 
   return (
     <div className="modal-overlay" onClick={onClose} role="dialog" aria-modal="true">
@@ -35,14 +154,15 @@ export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onDisc
         <div className="modal-grid">
           {/* Video Player Container */}
           <div className={`video-player-container ${project.aspectRatio === '9:16' ? 'vertical-reel' : 'widescreen'}`}>
-            {project.videoUrl ? (
+            {ytId ? (
+              <div ref={playerHostRef} className="iframe-element" />
+            ) : project.videoUrl ? (
               <video
                 src={project.videoUrl}
                 controls
                 autoPlay
-                muted
                 playsInline
-                poster={project.image}
+                poster={thumbnailSrc}
                 className="video-element"
               >
                 Your browser does not support HTML5 video.
@@ -57,7 +177,7 @@ export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onDisc
               />
             ) : (
               <div className="video-fallback">
-                <img src={project.image} alt={project.title} className="fallback-image" />
+                <img src={thumbnailSrc} alt={project.title} className="fallback-image" />
                 <div className="fallback-badge">
                   <Play size={24} fill="currentColor" />
                   <span>PREVIEW MODE</span>

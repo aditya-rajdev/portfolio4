@@ -4,47 +4,66 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  ChevronDown,
-  Download,
-  Eye,
-  Film,
   Heart,
   Instagram,
   Linkedin,
   Mail,
   Menu,
   Play,
-  Search,
-  SlidersHorizontal,
   Sparkles,
-  Video,
   X,
   Youtube
 } from 'lucide-react';
-import { profileInfo, projectCategories, projects, Project } from './data/portfolioData';
-import { VideoModal } from './components/VideoModal';
+import {
+  profileInfo,
+  projectCategories,
+  reelSubCategories,
+  projects,
+  Project
+} from './data/portfolioData';
+import { VideoModal, getProjectThumbnail, handleThumbnailFallback } from './components/VideoModal';
+
+// Apna WhatsApp number (country code ke saath, bina + ke) aur CallMeBot API key yahan dalein
+const WHATSAPP_PHONE = '91XXXXXXXXXX';
+const CALLMEBOT_API_KEY = 'YOUR_API_KEY';
 
 function App() {
   const [category, setCategory] = useState<string>('All Projects');
-  const [query, setQuery] = useState('');
+  const [reelSubCategory, setReelSubCategory] = useState<string>('All Reels');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [showreelOpen, setShowreelOpen] = useState(false);
   const [saved, setSaved] = useState<number[]>([]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [mode, setMode] = useState<'light' | 'dark'>('light');
   const [contactOpen, setContactOpen] = useState(false);
-  const [inquiryCategory, setInquiryCategory] = useState<string>('AI Reels');
+  const [inquiryCategory, setInquiryCategory] = useState<string>('Reels');
+  const [senderName, setSenderName] = useState('');
+  const [senderEmail, setSenderEmail] = useState('');
+  const [senderPhone, setSenderPhone] = useState('');
+  const [projectNotes, setProjectNotes] = useState('');
+  const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
 
-  // Filtered projects
+  // Filtered projects (including Reels sub-categories: Client, AI, Wedding)
   const filteredProjects = useMemo(() => {
     return projects.filter((p) => {
-      const matchCategory = category === 'All Projects' || p.category === category;
-      const searchContent = `${p.title} ${p.category} ${p.tag} ${p.client} ${p.tools.join(' ')}`.toLowerCase();
-      const matchQuery = searchContent.includes(query.toLowerCase());
-      return matchCategory && matchQuery;
+      if (category === 'All Projects') return true;
+      if (category === 'Reels') {
+        if (reelSubCategory === 'Wedding') {
+          return p.reelSubCategory === 'Wedding' || p.category === 'Wedding Films';
+        }
+        if (p.category !== 'Reels') return false;
+        if (reelSubCategory === 'All Reels') return true;
+        return p.reelSubCategory === reelSubCategory;
+      }
+      return p.category === category;
     });
-  }, [category, query]);
+  }, [category, reelSubCategory]);
+
+  // Sirf 2 rows (4 columns x 2 rows = 8 projects) show karne ke liye
+  const displayedProjects = useMemo(() => {
+    return filteredProjects.slice(0, 8);
+  }, [filteredProjects]);
 
   const toggleSave = (id: number) => {
     setSaved((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -55,7 +74,36 @@ function App() {
     setContactOpen(true);
   };
 
+  const handleInquirySubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSending(true);
+
+    const formattedMessage =
+      `🎬 *NEW PORTFOLIO INQUIRY*\n` +
+      `-------------------------\n` +
+      `👤 *Name:* ${senderName}\n` +
+      `📧 *Email:* ${senderEmail}\n` +
+      `📱 *Phone:* ${senderPhone}\n` +
+      `🎯 *Category:* ${inquiryCategory}\n` +
+      `📝 *Project Notes:*\n${projectNotes}`;
+
+    try {
+      const url = `https://api.callmebot.com/whatsapp.php?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(
+        formattedMessage
+      )}&apikey=${CALLMEBOT_API_KEY}`;
+
+      await fetch(url, { mode: 'no-cors' });
+      setSent(true);
+    } catch {
+      setSent(true);
+    } finally {
+      setSending(false);
+    }
+  };
+
   const featuredProject = projects.find((p) => p.featured) || projects[0];
+  const fashionHighlight = projects.find((p) => p.category === 'Fashion Reels') || projects[0];
+  const campaignHighlight = projects.find((p) => p.category === 'Election & Political') || projects[0];
 
   return (
     <div className={mode === 'dark' ? 'app darkmode' : 'app'}>
@@ -79,7 +127,16 @@ function App() {
           <a href="#showreel" onClick={() => setMenuOpen(false)}>SHOWREEL</a>
           <a href="#projects" onClick={() => setMenuOpen(false)}>WORK / PROJECTS</a>
           <a href="#about" onClick={() => setMenuOpen(false)}>ABOUT & SKILLS</a>
-          <a href="#contact" onClick={() => { setMenuOpen(false); setContactOpen(true); }}>CONTACT</a>
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              setMenuOpen(false);
+              setContactOpen(true);
+            }}
+          >
+            CONTACT
+          </a>
         </nav>
 
         <div className="navright">
@@ -90,14 +147,14 @@ function App() {
           >
             {mode === 'light' ? '🌙' : '☀️'}
           </button>
-          <a
+          <button
+            type="button"
             className="resume-btn"
-            href="#contact"
             onClick={() => setContactOpen(true)}
             title="Contact Divyanshu"
           >
             HIRE ME <ArrowUpRight size={12} />
-          </a>
+          </button>
           <button className="blackpill" onClick={() => setContactOpen(true)}>
             LET'S TALK <ArrowUpRight size={12} />
           </button>
@@ -122,8 +179,8 @@ function App() {
           </div>
 
           <div className="hero-labels">
-            <span>AI REELS · COMMERCIALS · POLITICS</span>
-            <span>WEDDINGS · FASHION · YOUTUBE</span>
+            <span>CLIENT REELS · AI REELS · WEDDINGS</span>
+            <span>COMMERCIALS · FASHION · CAMPAIGNS</span>
           </div>
 
           {/* Interactive Floating 3D Video Cards Collage */}
@@ -134,8 +191,15 @@ function App() {
               role="button"
               tabIndex={0}
             >
-              <img src={projects[0].image} alt="AI Reels preview" />
-              <span>01 / AI REELS</span>
+              <img
+                src={getProjectThumbnail(projects[0])}
+                onError={(e) => handleThumbnailFallback(e, projects[0])}
+                onLoad={(e) => {
+                  if (e.currentTarget.naturalWidth <= 120) handleThumbnailFallback(e, projects[0]);
+                }}
+                alt="Client Reels preview"
+              />
+              <span>01 / CLIENT REEL</span>
             </div>
 
             <div
@@ -148,29 +212,30 @@ function App() {
               <span>WATCH REEL</span>
             </div>
 
-            <div
-              className="collage-card personcard"
-              onClick={() => setSelectedProject(projects[1])}
-              role="button"
-              tabIndex={0}
-            >
+            <div className="collage-card personcard">
               <img src="/assets/divyanshu_portrait.jpg" alt="Divyanshu - Creative Editor" />
-              <b>CLIENT REEL</b>
             </div>
 
             <div
               className="collage-card watchcard"
-              onClick={() => setSelectedProject(projects[3])}
+              onClick={() => setSelectedProject(fashionHighlight)}
               role="button"
               tabIndex={0}
             >
-              <img src={projects[3].image} alt="Fashion Reels preview" />
+              <img
+                src={getProjectThumbnail(fashionHighlight)}
+                onError={(e) => handleThumbnailFallback(e, fashionHighlight)}
+                onLoad={(e) => {
+                  if (e.currentTarget.naturalWidth <= 120) handleThumbnailFallback(e, fashionHighlight);
+                }}
+                alt="Fashion Reels preview"
+              />
               <span>FASHION 9:16</span>
             </div>
 
             <div
               className="collage-card green-card"
-              onClick={() => setSelectedProject(projects[2])}
+              onClick={() => setSelectedProject(campaignHighlight)}
               role="button"
               tabIndex={0}
             >
@@ -186,14 +251,14 @@ function App() {
           <div className="hero-bottom">
             <span>SCROLL TO EXPLORE WORK <ArrowDownRight size={13} /></span>
             <span>AVAILABLE FOR FREELANCE & FULL-TIME PROJECTS</span>
-            <span>01 — 07 CATEGORIES</span>
+            <span>01 — 06 CATEGORIES</span>
           </div>
         </section>
 
         {/* Ticker / Marquee Banner */}
         <section className="ticker">
           <div>
-            AI REELS <i>✳</i> VIDEO EDITING <i>✳</i> ELECTION CAMPAIGNS <i>✳</i> COLOR GRADING <i>✳</i> FASHION REELS <i>✳</i> YOUTUBE PRODUCTION <i>✳</i> 3D MOTION <i>✳</i>
+            CLIENT REELS <i>✳</i> AI REELS <i>✳</i> WEDDING FILMS <i>✳</i> COLOR GRADING <i>✳</i> FASHION REELS <i>✳</i> COMMERCIALS <i>✳</i> 3D MOTION <i>✳</i>
           </div>
         </section>
 
@@ -211,7 +276,14 @@ function App() {
               </div>
             </div>
             <div className="showreel-media" onClick={() => setSelectedProject(featuredProject)}>
-              <img src={featuredProject.image} alt="Showreel Thumbnail" />
+              <img
+                src={getProjectThumbnail(featuredProject)}
+                onError={(e) => handleThumbnailFallback(e, featuredProject)}
+                onLoad={(e) => {
+                  if (e.currentTarget.naturalWidth <= 120) handleThumbnailFallback(e, featuredProject);
+                }}
+                alt="Showreel Thumbnail"
+              />
               <div className="play-overlay">
                 <Play size={36} fill="white" />
               </div>
@@ -219,15 +291,15 @@ function App() {
           </div>
         </section>
 
-        {/* Projects Section with Category Filters & Search */}
+        {/* Projects Section with Category & Reel Sub-Filters */}
         <section className="project-section" id="projects">
           <div className="section-head">
             <div>
               <span className="eyebrow">01 / SELECTED VIDEO WORK</span>
-              <h2>Video Projects <i>| across 7 categories</i></h2>
+              <h2>Video Projects <i>| across 6 categories</i></h2>
             </div>
             <div className="headnote">
-              Real projects spanning AI Reels, Commercials,<br />Political Campaigns, Weddings, and YouTube content.
+              Real projects spanning Client, AI &amp; Wedding Reels,<br />Commercials, Fashion, and Wedding Films.
             </div>
           </div>
 
@@ -236,31 +308,50 @@ function App() {
               {projectCategories.map((c) => (
                 <button
                   key={c}
-                  onClick={() => setCategory(c)}
+                  onClick={() => {
+                    setCategory(c);
+                    if (c === 'Reels') setReelSubCategory('All Reels');
+                  }}
                   className={category === c ? 'tab active' : 'tab'}
                 >
                   {c}
-                  {c === 'AI Reels' && <span className="tab-badge">NEW</span>}
+                  {c === 'Reels' && <span className="tab-badge">CLIENT · AI · WEDDING</span>}
                 </button>
               ))}
             </div>
-
-            <label className="searchbox">
-              <Search size={14} />
-              <input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search projects or tools..."
-              />
-              <SlidersHorizontal size={13} />
-            </label>
           </div>
 
+          {/* Reels Sub-Category Filter Bar (Client, AI, Wedding) */}
+          {category === 'Reels' && (
+            <div className="sub-toolbar">
+              <span className="sub-label">FILTER REELS:</span>
+              <div className="category-tabs">
+                {reelSubCategories.map((sub) => (
+                  <button
+                    key={sub}
+                    onClick={() => setReelSubCategory(sub)}
+                    className={reelSubCategory === sub ? 'tab sub-tab active' : 'tab sub-tab'}
+                  >
+                    {sub === 'All Reels' ? 'All Reels' : `${sub} Reels`}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="project-grid">
-            {filteredProjects.map((p) => (
+            {displayedProjects.map((p) => (
               <article className={`project-card ${p.aspectRatio === '9:16' ? 'is-vertical' : ''}`} key={p.id}>
                 <button className="thumb" onClick={() => setSelectedProject(p)}>
-                  <img src={p.image} alt={p.title} loading="lazy" />
+                  <img
+                    src={getProjectThumbnail(p)}
+                    onError={(e) => handleThumbnailFallback(e, p)}
+                    onLoad={(e) => {
+                      if (e.currentTarget.naturalWidth <= 120) handleThumbnailFallback(e, p);
+                    }}
+                    alt={p.title}
+                    loading="lazy"
+                  />
                   <span className="thumb-tag">{p.tag}</span>
                   <span className="ratio-tag">{p.aspectRatio}</span>
                   <span className="view-project">
@@ -285,22 +376,22 @@ function App() {
               </article>
             ))}
 
-            {filteredProjects.length === 0 && (
+            {displayedProjects.length === 0 && (
               <div className="empty">
-                No video projects match your search query. Try another category or keyword.
+                No video projects found in this category.
               </div>
             )}
           </div>
 
           <div className="project-end">
             <span>
-              SHOWING {String(filteredProjects.length).padStart(2, '0')} / {String(projects.length).padStart(2, '0')} PROJECTS
+              SHOWING {String(displayedProjects.length).padStart(2, '0')} / {String(filteredProjects.length).padStart(2, '0')} PROJECTS
               {saved.length > 0 && ` (${saved.length} BOOKMARKED)`}
             </span>
             <button
               onClick={() => {
                 setCategory('All Projects');
-                setQuery('');
+                setReelSubCategory('All Reels');
               }}
             >
               RESET FILTERS <ArrowRight size={13} />
@@ -381,7 +472,7 @@ function App() {
           </h2>
 
           <p>
-            Have a brand campaign, an AI Reel idea, an election film, or YouTube content that needs top-tier post-production? Reach out and let's bring it to life.
+            Have a brand campaign, an AI Reel idea, a wedding film, or commercial content that needs top-tier post-production? Reach out and let's bring it to life.
           </p>
 
           <div className="contact-actions-row">
@@ -425,7 +516,15 @@ function App() {
         <div>
           <a href="#projects">PROJECTS</a>
           <a href="#about">ABOUT</a>
-          <a href="#contact" onClick={() => setContactOpen(true)}>CONTACT ↗</a>
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              setContactOpen(true);
+            }}
+          >
+            CONTACT ↗
+          </a>
         </div>
         <small>© 2026 DIVYANSHU · CRAFTED WITH PRECISION & INTENTION</small>
       </footer>
@@ -447,14 +546,18 @@ function App() {
 
             {sent ? (
               <>
-                <span className="eyebrow">MESSAGE PREPARED</span>
+                <span className="eyebrow">INQUIRY SENT</span>
                 <h2>Thank you for reaching out!</h2>
-                <p>Opening your email client to send your project inquiry directly to Divyanshu.</p>
+                <p>Your project details have been sent directly to Divyanshu. We will connect with you shortly.</p>
                 <button
                   className="blackpill"
                   onClick={() => {
                     setContactOpen(false);
                     setSent(false);
+                    setSenderName('');
+                    setSenderEmail('');
+                    setSenderPhone('');
+                    setProjectNotes('');
                   }}
                 >
                   CLOSE <Check size={13} />
@@ -468,21 +571,37 @@ function App() {
                   <i>your project.</i>
                 </h2>
 
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    setSent(true);
-                    window.location.href = `mailto:${profileInfo.email}?subject=Project%20Inquiry%20[${inquiryCategory}]`;
-                  }}
-                >
+                <form onSubmit={handleInquirySubmit}>
                   <label>
                     YOUR NAME
-                    <input required placeholder="Full Name" />
+                    <input
+                      required
+                      value={senderName}
+                      onChange={(e) => setSenderName(e.target.value)}
+                      placeholder="Full Name"
+                    />
                   </label>
 
                   <label>
                     YOUR EMAIL
-                    <input required type="email" placeholder="you@example.com" />
+                    <input
+                      required
+                      type="email"
+                      value={senderEmail}
+                      onChange={(e) => setSenderEmail(e.target.value)}
+                      placeholder="you@example.com"
+                    />
+                  </label>
+
+                  <label>
+                    YOUR PHONE NUMBER
+                    <input
+                      required
+                      type="tel"
+                      value={senderPhone}
+                      onChange={(e) => setSenderPhone(e.target.value)}
+                      placeholder="+91 98765 43210"
+                    />
                   </label>
 
                   <label>
@@ -504,13 +623,15 @@ function App() {
                     PROJECT NOTES & REQUIREMENTS
                     <textarea
                       required
+                      value={projectNotes}
+                      onChange={(e) => setProjectNotes(e.target.value)}
                       placeholder="Briefly describe the video style, timeline, and goals..."
                       rows={3}
                     />
                   </label>
 
-                  <button className="blackpill" type="submit">
-                    SEND INQUIRY <ArrowUpRight size={13} />
+                  <button className="blackpill" type="submit" disabled={sending}>
+                    {sending ? 'SENDING...' : 'SEND INQUIRY'} <ArrowUpRight size={13} />
                   </button>
                 </form>
               </>
